@@ -7,12 +7,22 @@ import (
 	"os"
 )
 
-var configFilePath string = ".gitignore/config.json"
+var configFilePath string = "config.json"
 var configFileDefaults = map[string]byte{
 	"wal_size_MB": 128}
 var configs map[string]byte
 
 func checkConfig() {
+	// dir := filepath.Dir(configFilePath)
+
+	// errDir := os.MkdirAll(dir, 0666)
+	// if errDir != nil {
+	// 	fmt.Println("Error caused by creating directory: ", dir)
+	// 	fmt.Println(errDir.Error())
+
+	// 	return
+	// }
+
 	file, err := os.OpenFile(configFilePath, os.O_RDWR, 0666)
 	// file, err := os.Stat(configFileName)
 
@@ -41,7 +51,7 @@ func checkConfig() {
 		// 	return
 		// }
 
-		err = os.WriteFile(configFilePath, data, 0644)
+		err = os.WriteFile(configFilePath, data, 0666)
 
 		if err != nil {
 			fmt.Println("Error caused by saving config defaults...")
