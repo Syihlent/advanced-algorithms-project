@@ -114,7 +114,7 @@ func wal(key string, data byte) {
 }
 
 func printOptions() {
-	fmt.Println("\n1. ADD")
+	fmt.Println("\n1. PUT")
 	fmt.Println("2. GET")
 	fmt.Println("3. DELETE")
 }
