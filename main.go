@@ -96,6 +96,32 @@ func checkConfig() {
 
 }
 
+func put(key string, value byte) {
+	// call WAL
+}
+
+func get(key string) byte {
+	// call WAL and return bytes
+
+	// just a placeholder for now
+	return 1
+}
+
+func delete(key string) {
+	// call WAL
+}
+
+func wal(key string, data byte) {
+	// append at the end
+	// if byte is nil, like in get or delete, dont write it
+}
+
+func printOptions() {
+	fmt.Println("\n1. PUT")
+	fmt.Println("2. GET")
+	fmt.Println("3. DELETE")
+}
+
 func main() {
 	// fmt.Println("Hello World")
 
@@ -123,4 +149,31 @@ func main() {
 	}
 
 	fmt.Println(string(read[:11]))
+
+	//
+	//
+	//
+	// main-menu
+
+	// for true {
+	// 	printOptions()
+	// 	fmt.Print("Input desired option: ")
+	// 	var option string
+	// 	_, err := fmt.Scan(&option)
+	// 	if err != nil {
+	// 		fmt.Println("Error with input, please try again...")
+
+	// 		continue
+	// 	}
+
+	// 	if option == "x" {
+	// 		return
+	// 	} else if option == "1" {
+
+	// 	} else if option == "2" {
+
+	// 	} else if option == "3" {
+
+	// 	}
+	// }
 }
