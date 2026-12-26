@@ -14,3 +14,12 @@ type Entry struct{
 	Key string
 	Value []byte
 }	
+
+type Config struct{
+	// direktorijum, gde se upisuje
+	Dir string
+	// prefix: wal (npr. wal_0001)
+	Prefix string
+	BlockSize int 
+	MaxBlocksPerSegment int
+}
