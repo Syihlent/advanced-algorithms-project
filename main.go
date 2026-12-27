@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"kv-engine/src/block"
 	"os"
 )
 
@@ -128,7 +129,7 @@ func main() {
 	checkConfig()
 
 	// test block
-	bm, err := NewBlockManager(4096)
+	bm, err := block.NewBlockManager(4096, 16)
 	if err != nil {
 		fmt.Println(err)
 		return
