@@ -21,6 +21,9 @@ func (bm *BlockManager) WriteBlock(path string, blockID int, data []byte) error 
 	if len(data) != bm.blockSize {
 		return errors.New("Wrong block size...")
 	}
+	if blockID < 0 {
+		return errors.New("BlockID < 0...")
+	}
 
 	f, err := os.OpenFile(path, os.O_CREATE|os.O_RDWR, 0644)
 	if err != nil {
@@ -35,6 +38,10 @@ func (bm *BlockManager) WriteBlock(path string, blockID int, data []byte) error 
 }
 
 func (bm *BlockManager) ReadBlock(path string, blockID int) ([]byte, error) {
+	if blockID < 0 {
+		return errors.New("BlockID < 0...")
+	}
+
 	f, err := os.Open(path)
 	if err != nil {
 		return nil, err
