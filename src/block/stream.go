@@ -23,7 +23,7 @@ func (w *Writer) Write(p []byte) (int, error) {
 		w.buf = append(w.buf, p[:k]...)
 		p = p[k:]
 		w.offset += uint64(k)
-		if len(w.buf) == w.m.blockSize {
+		if len(w.buf) == w.manager.blockSize {
 			if err := w.flush(); err != nil {
 				return 0, err
 			}
