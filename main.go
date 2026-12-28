@@ -152,6 +152,24 @@ func main() {
 	fmt.Println(string(read[:11]))
 
 	//
+	writer1 := bm.NewWriter("stream_test1.bin")
+	n, err := writer1.Write(block)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println("blocks written: ", n)
+	reader1 := bm.NewReader("stream_test1.bin", 0, false)
+	p := make([]byte, 4096)
+	n, err = reader1.Read(p)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println("n: ", n, "\n", p)
+	fmt.Println(string(p))
+
+	//
 	//
 	//
 	// main-menu
