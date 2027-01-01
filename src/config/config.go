@@ -78,7 +78,7 @@ func Load(path string) (Config, error) {
 	if err := dec.Decode(&cfg); err != nil {
 		return cfg, fmt.Errorf("Configuration not valid: %w", err)
 	}
-	
+
 	return cfg, cfg.Validate()
 }
 
@@ -100,11 +100,11 @@ func (c Config) Validate() error {
 		{c.SSTable.SummarySparsity > 0, "summary_sparsity must be > 0"},
 		{c.SSTable.BloomFPRate > 0 && c.SSTable.BloomFPRate < 1, "bloom_false_positive_rate must be between 0 and 1"},
 		{c.Cache.Capacity >= 0, "cache.capacity must be >= 0"},
-		{c.Rate.Tokens > 0 && c.Rate.IntervalSeconds > 0, "rate_limit parameters (tokens, interval_seconds) must be > 0"}
+		{c.Rate.Tokens > 0 && c.Rate.IntervalSeconds > 0, "rate_limit parameters (tokens, interval_seconds) must be > 0"},
 	}
 
-	for _, ch := range checks{
-		if !ch.ok{
+	for _, ch := range checks {
+		if !ch.ok {
 			return errors.New("configuration: " + ch.msg)
 		}
 	}
