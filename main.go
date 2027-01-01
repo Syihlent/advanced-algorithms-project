@@ -4,12 +4,16 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"kv-engine/src/block"
 	"os"
 )
 
 var configFilePath string = "config.json"
 var configFileDefaults = map[string]byte{
-	"wal_size_MB": 128}
+	"wal_size_MB":    128,
+	"block_size_KB":  4,
+	"block_cache_MB": 16,
+}
 var configs map[string]byte
 
 func checkConfig() {
@@ -23,7 +27,7 @@ func checkConfig() {
 	// 	return
 	// }
 
-	file, err := os.OpenFile(configFilePath, os.O_RDWR, 0666)
+	file, err := os.OpenFile(configFilePath, os.O_RDWR, 0755)
 	// file, err := os.Stat(configFileName)
 
 	if err != nil {
@@ -35,7 +39,7 @@ func checkConfig() {
 			fmt.Println("Error caused by converting config defaults to json...")
 			fmt.Println(err1.Error())
 
-			file.Close()
+			// file.Close()
 
 			return
 		}
@@ -51,18 +55,18 @@ func checkConfig() {
 		// 	return
 		// }
 
-		err = os.WriteFile(configFilePath, data, 0666)
+		err = os.WriteFile(configFilePath, data, 0755)
 
 		if err != nil {
 			fmt.Println("Error caused by saving config defaults...")
 			fmt.Println(err.Error())
 
-			file.Close()
+			// file.Close()
 
 			return
 		}
 
-		file.Close()
+		// file.Close()
 		return
 	}
 
@@ -124,25 +128,71 @@ func main() {
 
 	checkConfig()
 
-	for true {
-		printOptions()
-		fmt.Print("Input desired option: ")
-		var option string
-		_, err := fmt.Scan(&option)
-		if err != nil {
-			fmt.Println("Error with input, please try again...")
-
-			continue
-		}
-
-		if option == "x" {
-			return
-		} else if option == "1" {
-
-		} else if option == "2" {
-
-		} else if option == "3" {
-
-		}
+	// test block
+	bm, err := block.NewBlockManager(4096, 16)
+	if err != nil {
+		fmt.Println(err)
+		return
 	}
+
+	block := make([]byte, 4096)
+	copy(block, "Hello World")
+
+	if err := bm.WriteBlock("block_test1.bin", 0, block); err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	read, err := bm.ReadBlock("block_test1.bin", 0)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	fmt.Println(string(read[:11]))
+
+	//
+	writer1 := bm.NewWriter("stream_test1.bin")
+	n, err := writer1.Write(block)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println("blocks written: ", n)
+	reader1 := bm.NewReader("stream_test1.bin", 0, false)
+	p := make([]byte, 4096)
+	n, err = reader1.Read(p)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println("n: ", n, "\n", p)
+	fmt.Println(string(p))
+
+	//
+	//
+	//
+	// main-menu
+
+	// for true {
+	// 	printOptions()
+	// 	fmt.Print("Input desired option: ")
+	// 	var option string
+	// 	_, err := fmt.Scan(&option)
+	// 	if err != nil {
+	// 		fmt.Println("Error with input, please try again...")
+
+	// 		continue
+	// 	}
+
+	// 	if option == "x" {
+	// 		return
+	// 	} else if option == "1" {
+
+	// 	} else if option == "2" {
+
+	// 	} else if option == "3" {
+
+	// 	}
+	// }
 }
